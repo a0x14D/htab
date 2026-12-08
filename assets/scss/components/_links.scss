@@ -3,18 +3,29 @@
 
 /* Quick links */
 .link-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.5rem 0.6rem;
+  gap: 0.35rem;
+  min-height: 5.5rem;
+  text-align: center;
   background: rgba($bg-secondary, 0.6);
+  backdrop-filter: blur(12px);
   border: 1px solid $border-secondary;
   border-radius: $radius-lg;
   @include transition(border-color, background, box-shadow, transform);
   cursor: grab;
+  overflow: hidden;
 }
 
 .link-card:hover {
-  border-color: rgba(var(--accent-rgb), 0.55);
-  background: rgba($bg-secondary, 0.95);
-  box-shadow: 0 12px 24px -16px rgba(var(--accent-rgb), 0.6);
-  transform: translateY(-1px);
+  border-color: rgba(var(--accent-rgb), 0.65);
+  background: rgba($bg-secondary, 0.92);
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.25), 0 12px 24px -16px rgba(var(--accent-rgb), 0.5);
+  transform: translateY(-2px);
 }
 
 .link-card:hover .link-name {
@@ -36,16 +47,99 @@
   cursor: pointer;
 }
 
+/* Link elements */
+.link-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  margin-bottom: 0.15rem;
+}
+
+.link-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.link-flaticon {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: $text-muted;
+  @include transition(color, transform, filter);
+}
+
+.link-devicon {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: $text-muted;
+  @include transition(color, transform, filter);
+}
+
+.link-card:hover .link-devicon,
+.link-card:hover .link-flaticon {
+  color: var(--accent);
+  filter: drop-shadow(0 0 8px rgba(var(--accent-rgb), 0.6));
+  transform: scale(1.1);
+}
+
+.link-card:hover {
+  .fi-brands-youtube { color: #ff0000; filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.5)); }
+  .fi-brands-github, .devicon-github-original { color: #f0f6fc; filter: drop-shadow(0 0 8px rgba(240, 246, 252, 0.5)); }
+  .fi-brands-google { color: #ea4335; filter: drop-shadow(0 0 8px rgba(234, 67, 53, 0.5)); }
+  .fi-brands-whatsapp { color: #25d366; filter: drop-shadow(0 0 8px rgba(37, 211, 102, 0.5)); }
+  .fi-brands-instagram { color: #e1306c; filter: drop-shadow(0 0 8px rgba(225, 48, 108, 0.5)); }
+  .fi-brands-discord { color: #5865f2; filter: drop-shadow(0 0 8px rgba(88, 101, 242, 0.5)); }
+  .fi-brands-stack-overflow { color: #f48024; filter: drop-shadow(0 0 8px rgba(244, 128, 36, 0.5)); }
+  .fi-brands-npm { color: #cb3837; filter: drop-shadow(0 0 8px rgba(203, 56, 55, 0.5)); }
+  .devicon-python-plain { color: #387eb8; filter: drop-shadow(0 0 8px rgba(56, 126, 184, 0.5)); }
+  .devicon-javascript-plain { color: #f7df1e; filter: drop-shadow(0 0 8px rgba(247, 223, 30, 0.5)); }
+  .devicon-react-original { color: #61dafb; filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.5)); }
+  .devicon-docker-plain { color: #2496ed; filter: drop-shadow(0 0 8px rgba(36, 150, 237, 0.5)); }
+  .devicon-linux-plain { color: #fcc624; filter: drop-shadow(0 0 8px rgba(252, 198, 36, 0.5)); }
+}
+
+.link-info {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+.link-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: $text-primary;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @include transition(color);
+}
+
+.link-url {
+  font-size: 0.62rem;
+  color: $text-muted;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Pin control */
 .pin-btn {
   position: absolute;
-  top: $space-xs;
-  right: $space-xs;
-  width: 1.5rem;
-  height: 1.5rem;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.35rem;
+  height: 1.35rem;
   @include flex-center;
   border-radius: $radius-sm;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   line-height: 1;
   color: $text-muted;
   opacity: 0;
@@ -82,10 +176,10 @@
 /* Custom links removed with the ✕ on the tile */
 .link-del {
   position: absolute;
-  top: $space-xs;
-  left: $space-xs;
-  width: 1.5rem;
-  height: 1.5rem;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.35rem;
+  height: 1.35rem;
   @include flex-center;
   border-radius: $radius-sm;
   font-size: 0.7rem;

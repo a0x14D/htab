@@ -2,6 +2,31 @@
 @use '../abstracts/mixins' as *;
 
 /* Scratchpad */
+.scratchpad {
+  border: 1px solid $border-primary;
+  border-radius: $radius-lg;
+  background: rgba($bg-secondary, 0.6);
+  padding: $space-md $space-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.scratchpad.hidden {
+  display: none;
+}
+
+.scratchpad.open {
+  display: flex;
+}
+
+#scratchpad-todos,
+#scratchpad-notes {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
 .scratchpad textarea {
   width: 100%;
   min-height: 7rem;

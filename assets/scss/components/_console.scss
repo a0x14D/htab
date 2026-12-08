@@ -79,11 +79,13 @@
   border: 1px solid $border-secondary;
   border-radius: $radius-xl;
   background: rgba($bg-secondary, 0.55);
-  @include transition(border-color);
+  backdrop-filter: blur(12px);
+  @include transition(border-color, box-shadow);
 }
 
 .console-card:hover {
-  border-color: $border-primary;
+  border-color: rgba(var(--accent-rgb), 0.5);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.15);
 }
 
 .console-label {
@@ -249,8 +251,12 @@
   margin: 0;
   padding-left: 0.9rem;
   border-left: 2px solid rgba(var(--accent-rgb), 0.5);
-  @include transition(opacity);
   margin-top: 11px;
+}
+
+.quote-card blockquote,
+.quote-card figcaption {
+  transition: opacity 0.35s ease-in-out;
 }
 
 .quote-card.fading {
@@ -300,3 +306,53 @@
   color: var(--accent);
   background: rgba(var(--accent-rgb), 0.08);
 }
+
+/* Neovim-style Statusline */
+.vim-statusline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba($bg-secondary, 0.85);
+  border: 1px solid $border-secondary;
+  border-radius: $radius-md;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.72rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: $text-secondary;
+  margin-top: 1rem;
+}
+
+.vim-status-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vim-mode-badge {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.vim-mode-normal {
+  background: var(--accent);
+  color: #0d1117;
+}
+
+.vim-mode-insert {
+  background: #22c55e;
+  color: #0d1117;
+}
+
+.vim-mode-file {
+  color: $text-primary;
+}
+
+.vim-status-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+

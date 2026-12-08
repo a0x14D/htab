@@ -7,13 +7,15 @@
   left: 50%;
   bottom: 1.5rem;
   transform: translate(-50%, 1rem);
-  background: $bg-secondary;
+  background: rgba($bg-secondary, 0.95);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--accent);
   color: var(--accent);
   padding: $space-sm $space-lg;
   border-radius: $radius-md;
   font-size: 0.75rem;
   letter-spacing: 0.02em;
+  box-shadow: 0 0 25px rgba(var(--accent-rgb), 0.35);
   opacity: 0;
   pointer-events: none;
   @include transition(opacity, transform);

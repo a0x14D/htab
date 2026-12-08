@@ -1,47 +1,42 @@
-const KEYS = {
-    todos: "hackernt_todos_v1",
-    notes: "hackernt_notes_v1",
-    pins: "hackernt_pins_v1",
-    tileOrder: "hackernt_tile_order_v1",
-    customLinks: "hackernt_custom_links_v1",
-    history: "hackernt_history_v1",
-    linkTarget: "hackernt_link_target_v1",
-    tileOrderMode: "hackernt_tile_order_mode_v1",
-    mode: "hackernt_mode_v1",
-    theme: "hackernt_theme_v1"
-};
+import { MODES } from "./data.js";
+import { safeSetItem, safeGetItem } from "./storage.js";
 
 export function exportAll() {
-    try {
-        const data = {
-            version: 1,
-            exportedAt: new Date().toISOString(),
-            todos: JSON.parse(localStorage.getItem(KEYS.todos) || "{}"),
-            notes: JSON.parse(localStorage.getItem(KEYS.notes) || "{}"),
-            pins: JSON.parse(localStorage.getItem(KEYS.pins) || "{}"),
-            tileOrder: JSON.parse(localStorage.getItem(KEYS.tileOrder) || "{}"),
-            customLinks: JSON.parse(localStorage.getItem(KEYS.customLinks) || "[]"),
-            history: JSON.parse(localStorage.getItem(KEYS.history) || "[]"),
-            linkTarget: localStorage.getItem(KEYS.linkTarget) || "same",
-            tileOrderMode: localStorage.getItem(KEYS.tileOrderMode) || "default",
-            mode: localStorage.getItem(KEYS.mode) || "personal",
-            theme: localStorage.getItem(KEYS.theme) || "fx"
-        };
+    if (!data || typeof data !== "object") return false;
+    if (data.version !== 1) return false;
 
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `hacker-newtab-backup-${Date.now()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        return true;
-    } catch (err) {
-        console.error("Export failed:", err);
-        return false;
+    // Validate each section is correct type
+    if (data.todos && (!data.todos || typeof data.todos !== "object" || Array.isArray(data.todos))) return false;
+    if (data.notes && (!data.notes || typeof data.notes !== "object" || Array.isArray(data.notes))) return false;
+    if (data.customLinks && !isValidCustomLinks(data.customLinks)) return false;
+    if (data.pins && (!data.pins || typeof data.pins !== "object" || Array.isArray(data.pins))) return false;
+    if (data.frecency && (!data.frecency || typeof data.frecency !== "object" || Array.isArray(data.frecency))) return false;
+    if (data.manualOrder && (!data.manualOrder || typeof data.manualOrder !== "object" || Array.isArray(data.manualOrder))) return false;
+    if (data.searchHistory && !Array.isArray(data.searchHistory)) return false;
+    if (data.oneThing && (!data.oneThing || typeof data.oneThing !== "object" || Array.isArray(data.oneThing))) return false;
+
+    // Validate string fields
+    if (data.linkOrder && typeof data.linkOrder !== "string") return false;
+    if (data.linkTarget && typeof data.linkTarget !== "string") return false;
+    if (data.mode && typeof data.mode !== "string") return false;
+    if (data.theme && typeof data.theme !== "string") return false;
+    if (data.ctfTarget && typeof data.ctfTarget !== "string") return false;
+
+    return true;
+}
+
+function isValidCustomLinks(links) {
+    if (!links || typeof links !== "object" || Array.isArray(links)) return false;
+    for (const [mode, linkList] of Object.entries(links)) {
+        if (!Array.isArray(linkList)) return false;
+        for (const link of linkList) {
+            if (!link.url || typeof link.url !== "string") return false;
+            if (link.url.length > 2048) return false;
+            if (link.name && typeof link.name !== "string") return false;
+            if (link.name && link.name.length > 256) return false;
+        }
     }
+    return true;
 }
 
 export function importAll(file) {
@@ -51,22 +46,46 @@ export function importAll(file) {
             return;
         }
 
+        // Validate file size before reading
+        if (file.size > 1024 * 1024) { // 1MB max
+            reject(new Error("File too large (max 1MB)"));
+            return;
+        }
+
         const reader = new FileReader();
         reader.onload = (e) => {
             try {
                 const data = JSON.parse(e.target.result);
-                
-                if (data.todos) localStorage.setItem(KEYS.todos, JSON.stringify(data.todos));
-                if (data.notes) localStorage.setItem(KEYS.notes, JSON.stringify(data.notes));
-                if (data.pins) localStorage.setItem(KEYS.pins, JSON.stringify(data.pins));
-                if (data.tileOrder) localStorage.setItem(KEYS.tileOrder, JSON.stringify(data.tileOrder));
-                if (data.customLinks) localStorage.setItem(KEYS.customLinks, JSON.stringify(data.customLinks));
-                if (data.history) localStorage.setItem(KEYS.history, JSON.stringify(data.history));
-                if (data.linkTarget) localStorage.setItem(KEYS.linkTarget, data.linkTarget);
-                if (data.tileOrderMode) localStorage.setItem(KEYS.tileOrderMode, data.tileOrderMode);
-                if (data.mode) localStorage.setItem(KEYS.mode, data.mode);
-                if (data.theme) localStorage.setItem(KEYS.theme, data.theme);
-                
+
+                // Validate backup structure
+                if (!isValidBackup(data)) {
+                    reject(new Error("Invalid backup format"));
+                    return;
+                }
+
+                if (data.todos && typeof data.todos === "object") {
+                    Object.entries(data.todos).forEach(([mode, list]) => {
+                        safeSetItem(`hacker_todos_${mode}`, JSON.stringify(list));
+                    });
+                }
+                if (data.notes && typeof data.notes === "object") {
+                    Object.entries(data.notes).forEach(([mode, text]) => {
+                        safeSetItem(`hacker_notes_${mode}`, String(text).slice(0, 100000));
+                    });
+                }
+                if (data.pins) safeSetItem("hacker_link_pins", JSON.stringify(data.pins));
+                if (data.customLinks) safeSetItem("hacker_custom_links", JSON.stringify(data.customLinks));
+                if (data.frecency) safeSetItem("hacker_link_frecency", JSON.stringify(data.frecency));
+                if (data.manualOrder) safeSetItem("hacker_link_manual_order", JSON.stringify(data.manualOrder));
+                if (data.linkOrder) safeSetItem("hacker_link_order", data.linkOrder);
+                if (data.linkTarget) safeSetItem("hacker_link_target", data.linkTarget);
+                if (data.mode) safeSetItem("hacker_tab_mode", data.mode);
+                if (data.theme) safeSetItem("hacker_link_theme", data.theme);
+                if (data.searchHistory) safeSetItem("hacker_search_history", JSON.stringify(data.searchHistory.slice(0, 20)));
+                if (data.oneThing) safeSetItem("hacker_one_thing", JSON.stringify(data.oneThing));
+                if (data.session) safeSetItem("hacker_session", JSON.stringify(data.session));
+                if (data.ctfTarget) safeSetItem("hacker_ctf_target", String(data.ctfTarget).slice(0, 2048));
+
                 resolve(data);
             } catch (err) {
                 reject(err);

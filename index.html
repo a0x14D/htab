@@ -1,84 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0d1117">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
     <title>Hacker New Tab</title>
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
-</head>
-<body class="min-h-screen p-4 sm:p-6 flex flex-col justify-between">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@flaticon/flaticon-uicons@3.3.1/css/all/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+
+  <body class="min-h-screen p-4 sm:p-6 flex flex-col">
     <!-- Header & Mode Switcher -->
-    <header class="flex flex-wrap justify-between items-center gap-3 border-b border-gray-800 pb-4">
-        <div class="min-w-0">
-            <h1 class="text-lg sm:text-xl font-bold accent-text terminal-glow truncate">&gt; root@firefox-newtab:~#</h1>
-            <p class="text-xs text-gray-400 mt-1 hidden sm:block">
-                SECURE_SESSION // PROFILE_ACCESS:
-                <span id="current-mode-label" class="accent-text font-bold">PERSONAL</span>
-            </p>
+    <header
+      class="flex flex-wrap justify-between items-center gap-3 border-b border-gray-800 pb-4"
+    >
+      <div class="min-w-0">
+        <h1
+          class="text-lg sm:text-xl font-bold accent-text terminal-glow truncate"
+        >
+          &gt; root@127.0.0.1:~#
+        </h1>
+        <p class="text-xs text-gray-400 mt-1 hidden sm:block">
+          SECURE_SESSION // PROFILE_ACCESS:
+          <span id="current-mode-label" class="accent-text font-bold"
+            >PERSONAL</span
+          >
+        </p>
+      </div>
+      <div
+        class="flex items-center justify-end gap-2 sm:gap-3 flex-wrap w-full sm:w-auto"
+      >
+        <a
+          href="https://github.com/a0x14D/htab"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="target-toggle"
+          title="Star this project on GitHub"
+        >
+          <span class="dev-icon dev-icon-menu" aria-hidden="true"
+            ><i class="fi fi-brands-github"></i
+          ></span>
+          <span class="hidden sm:inline">Star on GitHub</span>
+          <span class="sm:hidden">Star</span>
+        </a>
+        <div
+          id="mode-selector"
+          class="flex gap-2 sm:gap-3 text-xs sm:text-sm flex-wrap justify-end"
+        >
+          <button
+            data-mode="personal"
+            class="mode-btn px-2 sm:px-2.5 py-1 flex items-center gap-1.5 sm:gap-2 text-xs"
+          >
+            <kbd class="px-1.5 py-px text-[10px] font-bold rounded">1</kbd>
+            Personal
+          </button>
+          <button
+            data-mode="research"
+            class="mode-btn px-2 sm:px-2.5 py-1 flex items-center gap-1.5 sm:gap-2 text-xs"
+          >
+            <kbd class="px-1.5 py-px text-[10px] font-bold rounded">2</kbd>
+            Research
+          </button>
+          <button
+            data-mode="dev"
+            class="mode-btn px-2 sm:px-2.5 py-1 flex items-center gap-1.5 sm:gap-2 text-xs"
+          >
+            <kbd class="px-1.5 py-px text-[10px] font-bold rounded">3</kbd>
+            Dev
+          </button>
+          <button
+            data-mode="ctf"
+            class="mode-btn px-2 sm:px-2.5 py-1 flex items-center gap-1.5 sm:gap-2 text-xs"
+          >
+            <kbd class="px-1.5 py-px text-[10px] font-bold rounded">4</kbd>
+            CTF
+          </button>
         </div>
-        <div class="flex items-center justify-end gap-2 sm:gap-3 flex-wrap w-full sm:w-auto">
-            <a href="https://github.com/a0x14D/htab" target="_blank" rel="noopener noreferrer"
-               class="target-toggle" title="Star this project on GitHub">
-                <span class="dev-icon dev-icon-menu" aria-hidden="true"><i class="fi fi-brands-github"></i></span>
-                <span class="hidden sm:inline">Star on GitHub</span>
-                <span class="sm:hidden">Star</span>
-            </a>
-            <div id="mode-selector" class="flex gap-2 sm:gap-3 text-xs sm:text-sm flex-wrap justify-end">
-                <button data-mode="personal" class="mode-btn px-2.5 sm:px-3 py-1.5 flex items-center gap-2">
-                    <kbd class="px-1.5 py-px text-[10px] font-bold rounded">1</kbd>
-                    Personal
-                </button>
-                <button data-mode="research" class="mode-btn px-2.5 sm:px-3 py-1.5 flex items-center gap-2">
-                    <kbd class="px-1.5 py-px text-[10px] font-bold rounded">2</kbd>
-                    Research
-                </button>
-                <button data-mode="dev" class="mode-btn px-2.5 sm:px-3 py-1.5 flex items-center gap-2">
-                    <kbd class="px-1.5 py-px text-[10px] font-bold rounded">3</kbd>
-                    Dev
-                </button>
-                <button data-mode="ctf" class="mode-btn px-2.5 sm:px-3 py-1.5 flex items-center gap-2">
-                    <kbd class="px-1.5 py-px text-[10px] font-bold rounded">4</kbd>
-                    CTF
-                </button>
-            </div>
-            <button id="target-toggle" type="button" aria-pressed="false"
-                    title="Links open in the current tab — click for a new tab"
-                    class="target-toggle">
-                <span id="target-toggle-icon" class="target-icon" aria-hidden="true">→</span>
-                <span id="target-toggle-label" class="hidden sm:inline">Same tab</span>
-            </button>
-        </div>
+        <button
+          id="target-toggle"
+          type="button"
+          aria-pressed="false"
+          title="Links open in the current tab — click for a new tab"
+          class="target-toggle"
+        >
+          <span id="target-toggle-icon" class="target-icon" aria-hidden="true"
+            >→</span
+          >
+          <span id="target-toggle-label" class="hidden sm:inline"
+            >Same tab</span
+          >
+        </button>
+      </div>
     </header>
 
     <!-- Quiet-resolve anime quote: top-left, under the header -->
     <figure id="quote-card" class="quote-card" aria-live="off">
-        <blockquote id="quote-text"></blockquote>
-        <figcaption id="quote-author"></figcaption>
+      <blockquote id="quote-text"></blockquote>
+      <figcaption id="quote-author"></figcaption>
     </figure>
 
     <div id="content" class="content">
-        <!-- Wide screens only: the console cards live in the page gutters -->
-        <aside id="console-left" class="console-rail" aria-label="Mode console"></aside>
+      <!-- Wide screens only: the console cards live in the page gutters -->
+      <aside
+        id="console-left"
+        class="console-rail"
+        aria-label="Mode console"
+      ></aside>
 
-        <!-- Main Content -->
-        <main class="max-w-3xl mx-auto w-full space-y-5 py-8">
+      <!-- Main Content -->
+      <main class="max-w-3xl mx-auto w-full space-y-5 py-4 sm:py-6">
         <!-- Command Bar -->
         <div class="search-shell relative">
-            <span class="search-prompt accent-text" aria-hidden="true">$</span>
-            <input type="text" id="search-input" autofocus autocomplete="off" spellcheck="false"
-                   placeholder="Search, jump to a link, or @engine query..."
-                   class="search-input w-full py-4 pl-10 pr-14 text-gray-200">
-            <button id="notes-toggle" type="button" title="Scratchpad (n)" aria-label="Toggle scratchpad"
-                    class="search-action">📝</button>
-            <!-- Command dropdown -->
-            <div id="search-dropdown" role="listbox" class="hidden absolute left-0 right-0 mt-2 bg-gray-900 border border-gray-700 rounded-lg shadow-xl overflow-hidden z-50"></div>
+          <span class="search-prompt accent-text" aria-hidden="true">$</span>
+          <input
+            type="text"
+            id="search-input"
+            autofocus
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search, jump to a link, or @engine query..."
+            class="search-input w-full py-3 sm:py-4 pl-10 pr-14 text-gray-200"
+          />
+          <button
+            id="notes-toggle"
+            type="button"
+            title="Scratchpad (n)"
+            aria-label="Toggle scratchpad"
+            class="search-action"
+          >
+            📝
+          </button>
+          <!-- Command dropdown -->
+          <div
+            id="search-dropdown"
+            role="listbox"
+            class="hidden absolute left-0 right-0 mt-2 bg-gray-900 border border-gray-700 rounded-lg shadow-xl overflow-hidden z-50"
+          ></div>
         </div>
 
         <!-- Research-only dork shortcuts -->
@@ -86,63 +158,251 @@
 
         <!-- Per-mode scratchpad: todo list + raw notes -->
         <section id="scratchpad" class="scratchpad hidden">
-            <div class="flex items-center justify-between mb-2">
-                <h2 class="text-xs text-gray-400">// SCRATCHPAD · <span id="scratchpad-mode" class="accent-text">PERSONAL</span></h2>
-                <div class="flex items-center gap-3">
-                    <div id="scratchpad-tabs" role="tablist" class="flex items-center gap-1 text-xs">
-                        <button id="tab-todos" type="button" role="tab" class="scratchpad-tab" aria-selected="true">checklist</button>
-                        <button id="tab-notes" type="button" role="tab" class="scratchpad-tab" aria-selected="false">notes</button>
-                    </div>
-                    <button id="scratchpad-close" type="button" class="text-xs text-gray-400 hover:text-gray-200 transition">close (esc)</button>
-                </div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs text-gray-400">
+              // SCRATCHPAD ·
+              <span id="scratchpad-mode" class="accent-text">PERSONAL</span>
+            </h2>
+            <div class="flex items-center gap-3">
+              <div
+                id="scratchpad-tabs"
+                role="tablist"
+                class="flex items-center gap-1 text-xs"
+              >
+                <button
+                  id="tab-todos"
+                  type="button"
+                  role="tab"
+                  class="scratchpad-tab"
+                  aria-selected="true"
+                >
+                  checklist
+                </button>
+                <button
+                  id="tab-notes"
+                  type="button"
+                  role="tab"
+                  class="scratchpad-tab"
+                  aria-selected="false"
+                >
+                  notes
+                </button>
+              </div>
+              <button
+                id="scratchpad-close"
+                type="button"
+                class="text-xs text-gray-400 hover:text-gray-200 transition"
+              >
+                close (esc)
+              </button>
             </div>
+          </div>
 
-            <div id="scratchpad-todos" role="tabpanel">
-                <div class="flex items-center gap-2">
-                    <input type="text" id="todo-input" autocomplete="off" spellcheck="false"
-                           placeholder="Add a task — press Enter"
-                           aria-label="Add a task"
-                           class="todo-input w-full">
-                    <button id="todo-add" type="button" class="todo-add" aria-label="Add task">+</button>
-                </div>
-                <div id="todo-progress" class="text-[11px] text-gray-400 mt-2 mb-2"></div>
-                <ul id="todo-list" class="todo-list"></ul>
-                <p id="todo-empty" class="text-xs text-gray-400 hidden">No tasks yet — add one above.</p>
+          <div id="scratchpad-todos" role="tabpanel">
+            <div class="flex items-center gap-2">
+              <input
+                type="text"
+                id="todo-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Add a task — press Enter"
+                aria-label="Add a task"
+                class="todo-input w-full"
+              />
+              <button
+                id="todo-add"
+                type="button"
+                class="todo-add"
+                aria-label="Add task"
+              >
+                +
+              </button>
             </div>
+            <div
+              id="todo-progress"
+              class="text-[11px] text-gray-400 mt-2 mb-2"
+            ></div>
+            <ul id="todo-list" class="todo-list"></ul>
+            <p id="todo-empty" class="text-xs text-gray-400 hidden">
+              No tasks yet — add one above.
+            </p>
+          </div>
 
-            <div id="scratchpad-notes" role="tabpanel" class="hidden">
-                <textarea id="scratchpad-input" placeholder="Notes for this mode — saved locally, automatically."></textarea>
-            </div>
+          <div id="scratchpad-notes" role="tabpanel" class="hidden">
+            <textarea
+              id="scratchpad-input"
+              placeholder="Notes for this mode — saved locally, automatically."
+            ></textarea>
+          </div>
         </section>
 
         <!-- Quick links -->
-        <div id="links-container" class="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-4"></div>
-        </main>
+        <div
+          id="links-container"
+          class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-7 gap-2 sm:gap-3"
+        ></div>
+      </main>
 
-        <!-- Wide screens only: one card balances the right gutter -->
-        <aside id="console-right" class="console-rail" aria-label="More mode widgets"></aside>
+      <!-- Wide screens only: one card balances the right gutter -->
+      <aside
+        id="console-right"
+        class="console-rail"
+        aria-label="More mode widgets"
+      ></aside>
 
-        <!-- Medium screens: a three-card strip under the tiles -->
-        <section id="mode-console" class="console-strip" aria-label="Mode console"></section>
+      <!-- Medium screens: a three-card strip under the tiles -->
+      <section
+        id="mode-console"
+        class="console-strip"
+        aria-label="Mode console"
+      ></section>
+    </div>
+
+    <!-- Neovim-style Statusline -->
+    <div id="vim-statusline" class="vim-statusline">
+      <div class="vim-status-left">
+        <span id="vim-mode-badge" class="vim-mode-badge vim-mode-normal"
+          >NORMAL</span
+        >
+        <span class="vim-mode-file">hacker-newtab://</span>
+        <span class="text-gray-400">[+]</span>
+      </div>
+      <div class="vim-status-mid hidden sm:flex items-center gap-3">
+        <span
+          >mode:
+          <span id="vim-current-mode" class="accent-text">PERSONAL</span></span
+        >
+        <span>encoding: <span class="text-gray-300">utf-8</span></span>
+      </div>
+      <div class="vim-status-right font-mono">
+        <span id="vim-pos">1:1</span>
+        <span class="accent-text">lf</span>
+      </div>
     </div>
 
     <!-- Footer -->
-    <footer class="text-center text-xs text-gray-300 pt-4">
-        <span class="accent-text">SECURE_PROFILE</span> // <span class="text-gray-100">ONLINE</span> // <span id="clock" class="text-gray-200">--:--:--</span>
-        <span class="hidden sm:inline">// <span class="text-gray-200">1-4</span> modes · <span class="text-gray-200">/</span> search · <span class="text-gray-200">:</span> commands · <span class="text-gray-200">n</span> notes · <span class="text-gray-200">q</span> duck.ai</span>
+    <footer class="text-center text-xs text-gray-300 pt-4 mt-auto">
+      <span class="accent-text">SECURE_PROFILE</span> //
+      <span class="text-gray-100">ONLINE</span> //
+      <span id="clock" class="font-mono font-bold text-white accent-text"
+        >--:--:--</span
+      >
+      <span class="hidden sm:inline"
+        >// <span class="text-gray-200">1-4</span> modes ·
+        <span class="text-gray-200">/</span> search ·
+        <span class="text-gray-200">:</span> commands ·
+        <span class="text-gray-200">n</span> notes ·
+        <span class="text-gray-200">q</span> duck.ai</span
+      >
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- Floating Duck.ai launcher -->
-    <button id="duck-btn" type="button" class="duck-btn"
-            title="Chat with Duck.ai (d)" aria-label="Open Duck.ai chat">
-        <span class="duck-emoji" aria-hidden="true">🦆</span>
-        <span class="duck-label">duck.ai</span>
+    <button
+      id="duck-btn"
+      type="button"
+      class="duck-btn"
+      title="Chat with Duck.ai (d)"
+      aria-label="Open Duck.ai chat"
+    >
+      <span class="duck-emoji" aria-hidden="true">🦆</span>
+      <span class="duck-label">duck.ai</span>
     </button>
 
+    <!-- Help / Cheat Sheet Modal -->
+    <div
+      id="help-modal"
+      class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Help and Shortcuts"
+    >
+      <div
+        class="bg-gray-900 border border-gray-700 rounded-xl max-w-lg w-full p-6 shadow-2xl relative"
+      >
+        <div
+          class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3"
+        >
+          <h2 class="text-sm font-bold accent-text">
+            // SYSTEM_HELP &amp; KEYBINDINGS
+          </h2>
+          <button
+            id="help-close"
+            type="button"
+            class="text-xs text-gray-400 hover:text-white transition"
+          >
+            close (esc)
+          </button>
+        </div>
+        <div class="space-y-4 text-xs text-gray-300">
+          <div>
+            <h3 class="font-bold text-white mb-2">Keyboard Shortcuts</h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <kbd class="px-1 py-0.5 bg-gray-800 rounded">Ctrl+K</kbd> /
+                <kbd class="px-1 py-0.5 bg-gray-800 rounded">/</kbd> Focus
+                search
+              </div>
+              <div>
+                <kbd class="px-1 py-0.5 bg-gray-800 rounded">n</kbd> Toggle
+                scratchpad
+              </div>
+              <div>
+                <kbd class="px-1 py-0.5 bg-gray-800 rounded">q</kbd> Open
+                Duck.ai
+              </div>
+              <div>
+                <kbd class="px-1 py-0.5 bg-gray-800 rounded">1-4</kbd> Switch
+                modes
+              </div>
+              <div>
+                <kbd class="px-1 py-0.5 bg-gray-800 rounded">Esc</kbd> Close
+                modal / menu
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="font-bold text-white mb-2">
+              Command Reference (Type `:` in search)
+            </h3>
+            <div class="space-y-1 font-mono text-[11px] text-gray-400">
+              <div>
+                <span class="accent-text">:mode</span> (&lt;name&gt;) — Switch
+                personal/research/dev/ctf
+              </div>
+              <div>
+                <span class="accent-text">:theme</span> — Toggle CRT / glitch
+                effects
+              </div>
+              <div>
+                <span class="accent-text">:target</span> — Toggle same/new tab
+                link opening
+              </div>
+              <div>
+                <span class="accent-text">:order</span> — Switch tile order
+                (default/frecency)
+              </div>
+              <div>
+                <span class="accent-text">:link</span> add &lt;url&gt;
+                [&lt;name&gt;] — Add custom link
+              </div>
+              <div>
+                <span class="accent-text">:export</span> /
+                <span class="accent-text">:import</span> — Backup &amp; restore
+                data
+              </div>
+              <div>
+                <span class="accent-text">:help</span> — Show this reference
+                dialog
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Icons loaded via Flaticon UIcons CSS. -->
-    <script type="module" src="assets/js/icons.js"></script>
     <script type="module" src="assets/js/app.js"></script>
-</body>
+  </body>
 </html>
